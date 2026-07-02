@@ -35,7 +35,21 @@ section{padding:90px 2rem;}
 .hero-tag{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--teal);margin-bottom:16px;opacity:0;animation:fadeUp .6s .2s forwards;}
 .hero-name{font-size:clamp(2.5rem,6vw,4rem);font-weight:700;line-height:1.1;margin-bottom:16px;opacity:0;animation:fadeUp .6s .4s forwards;}
 .hero-name span{color:var(--teal2);}
-.hero-sub{font-size:1.05rem;color:var(--text2);max-width:520px;margin-bottom:32px;line-height:1.7;opacity:0;animation:fadeUp .6s .6s forwards;}
+/* TYPING EFFECT */
+.hero-sub{font-size:1rem;color:var(--text2);max-width:520px;margin-bottom:32px;line-height:1.8;opacity:0;animation:fadeUp .6s .6s forwards;}
+.typed-cursor{color:var(--teal);animation:blink .7s infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0;}}
+
+/* SCAN TERMINAL — hero interactive element */
+.scan-terminal{margin-top:32px;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:16px 20px;font-family:'JetBrains Mono',monospace;font-size:12px;max-width:480px;opacity:0;animation:fadeUp .6s 1.2s forwards;}
+.scan-terminal-header{display:flex;align-items:center;gap:6px;margin-bottom:10px;color:var(--text3);}
+.scan-dot{width:8px;height:8px;border-radius:50%;background:var(--teal);animation:pulse-dot 2s infinite;}
+.scan-line{color:var(--text3);margin-bottom:4px;}
+.scan-line span{color:var(--teal2);}
+.scan-line.active{color:var(--text);}
+.scan-progress{height:2px;background:var(--border);border-radius:2px;margin-top:10px;overflow:hidden;}
+.scan-progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--teal2));border-radius:2px;transition:width .3s ease;box-shadow:0 0 6px var(--teal);}
+@keyframes pulse-dot{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(26,127,166,.4);}50%{opacity:.6;box-shadow:0 0 0 4px rgba(26,127,166,0);}}
 .hero-btns{display:flex;gap:12px;flex-wrap:wrap;opacity:0;animation:fadeUp .6s .8s forwards;}
 .btn-primary{background:var(--teal);color:#fff;padding:12px 28px;border-radius:6px;text-decoration:none;font-size:14px;font-weight:600;transition:all .2s;}
 .btn-primary:hover{background:var(--teal2);transform:translateY(-2px);box-shadow:0 8px 24px rgba(26,127,166,.3);}
@@ -55,19 +69,29 @@ section{padding:90px 2rem;}
 .stat-num{font-size:1.8rem;font-weight:700;color:var(--teal2);font-family:'JetBrains Mono',monospace;}
 .stat-lbl{font-size:12px;color:var(--text3);margin-top:4px;}
 /* PROJECTS */
-.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;}
-.project-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px;transition:border-color .2s,transform .2s;position:relative;overflow:hidden;}
-.project-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--teal),var(--teal2));opacity:0;transition:opacity .2s;}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;}
+.project-card{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:border-color .2s,transform .2s;position:relative;}
+.project-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--teal),var(--teal2));opacity:0;transition:opacity .2s;z-index:1;}
 .project-card:hover{border-color:var(--teal);transform:translateY(-4px);}
 .project-card:hover::before{opacity:1;}
-.project-badge{display:inline-block;font-size:11px;font-family:'JetBrains Mono',monospace;padding:3px 10px;border-radius:20px;margin-bottom:14px;}
+
+/* Screenshot preview */
+.project-preview{position:relative;width:100%;height:180px;overflow:hidden;background:var(--navy2);}
+.project-preview img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .4s ease,opacity .3s ease;}
+.project-card:hover .project-preview img{transform:scale(1.04);}
+.project-preview-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,var(--card) 100%);}
+.project-preview-badge{position:absolute;top:10px;left:12px;z-index:2;}
+.project-no-preview{width:100%;height:180px;display:flex;align-items:center;justify-content:center;background:var(--navy2);font-size:2.5rem;}
+
+.project-body{padding:20px 24px 24px;}
+.project-badge{display:inline-block;font-size:11px;font-family:'JetBrains Mono',monospace;padding:3px 10px;border-radius:20px;margin-bottom:12px;}
 .badge-win{background:rgba(26,127,166,.15);color:var(--teal2);border:1px solid rgba(26,127,166,.3);}
 .badge-finalist{background:rgba(27,58,107,.4);color:#7EB8D8;border:1px solid rgba(27,58,107,.8);}
 .badge-academic,.badge-personal{background:rgba(30,53,80,.5);color:var(--text3);border:1px solid var(--border);}
 .badge-security{background:rgba(0,217,255,.12);color:#22A8D8;border:1px solid rgba(0,217,255,.3);}
-.project-title{font-size:1.05rem;font-weight:600;margin-bottom:6px;}
-.project-year{font-size:11px;color:var(--text3);font-family:'JetBrains Mono',monospace;margin-bottom:12px;}
-.project-desc{font-size:14px;color:var(--text2);line-height:1.7;margin-bottom:16px;}
+.project-title{font-size:1rem;font-weight:600;margin-bottom:4px;}
+.project-year{font-size:11px;color:var(--text3);font-family:'JetBrains Mono',monospace;margin-bottom:10px;}
+.project-desc{font-size:13px;color:var(--text2);line-height:1.7;margin-bottom:14px;}
 .project-tags{display:flex;flex-wrap:wrap;gap:6px;}
 .tag{font-size:11px;font-family:'JetBrains Mono',monospace;padding:3px 8px;background:rgba(13,27,42,.8);border:1px solid var(--border);border-radius:4px;color:var(--text3);}
 .project-links{display:flex;gap:14px;margin-top:14px;flex-wrap:wrap;}
@@ -165,6 +189,17 @@ footer a{color:var(--teal);text-decoration:none;}
           <span class="tech-pill">AWS</span><span class="tech-pill">GCP</span>
           <span class="tech-pill">Electron.js</span><span class="tech-pill">Seguridad</span>
         </div>
+        <div class="scan-terminal">
+          <div class="scan-terminal-header">
+            <span class="scan-dot"></span>
+            <span>gitscan · live demo</span>
+          </div>
+          <div class="scan-line active">$ gitscan OWASP/WebGoat</div>
+          <div class="scan-line" id="st-1">› <span>Fetching file tree...</span></div>
+          <div class="scan-line" id="st-2">› <span>Querying CVE database...</span></div>
+          <div class="scan-line" id="st-3">› <span id="st-result"></span></div>
+          <div class="scan-progress"><div class="scan-progress-fill" id="st-bar"></div></div>
+        </div>
       </div>
       <div class="hero-photo-wrap">
         <div class="hero-photo-ring">
@@ -199,75 +234,107 @@ footer a{color:var(--teal);text-decoration:none;}
   <div class="container fade-in">
     <p class="section-label">02 // proyectos</p>
     <h2 class="section-title">Lo que he construido <span class="teal-line"></span></h2>
-    <div class="projects-grid">
+    <div class="projects-grid fade-in">
 
       <div class="project-card">
-        <span class="project-badge badge-security">🔐 Seguridad</span>
-        <div class="project-title">GitScan – Analizador de Seguridad para Repos</div>
-        <div class="project-year">2026</div>
-        <p class="project-desc">Herramienta que analiza repositorios públicos de GitHub en busca de CVEs en dependencias, secrets expuestos y archivos sensibles, con resumen de riesgo generado por IA. Construida en JS vanilla sin build step, consumiendo GitHub API, OSV.dev y Groq directamente desde el navegador.</p>
-        <div class="project-tags"><span class="tag">JavaScript</span><span class="tag">OSV.dev</span><span class="tag">Groq AI</span><span class="tag">GitHub API</span></div>
-        <div class="project-links">
-          <a href="https://fabianix8-collab.github.io/GitScan/" target="_blank" class="project-link">Ver demo</a>
-          <a href="https://github.com/fabianix8-collab/GitScan" target="_blank" class="project-link">Ver en GitHub</a>
+        <div class="project-preview">
+          <img src="screenshots/gitscan-report.png" alt="GitScan reporte de seguridad" loading="lazy">
+          <div class="project-preview-overlay"></div>
+          <div class="project-preview-badge"><span class="project-badge badge-security">🔐 Seguridad</span></div>
+        </div>
+        <div class="project-body">
+          <div class="project-title">GitScan – Analizador de Seguridad para Repos</div>
+          <div class="project-year">2026</div>
+          <p class="project-desc">Detecta CVEs en dependencias, secrets expuestos y archivos sensibles en repos públicos de GitHub, con resumen generado por IA. JS vanilla, sin backend propio.</p>
+          <div class="project-tags"><span class="tag">JavaScript</span><span class="tag">OSV.dev</span><span class="tag">Groq AI</span><span class="tag">GitHub API</span></div>
+          <div class="project-links">
+            <a href="https://fabianix8-collab.github.io/GitScan/" target="_blank" class="project-link">Ver demo</a>
+            <a href="https://github.com/fabianix8-collab/GitScan" target="_blank" class="project-link">Ver en GitHub</a>
+          </div>
         </div>
       </div>
 
       <div class="project-card">
-        <span class="project-badge badge-security">🛡️ Seguridad</span>
-        <div class="project-title">SecureDash – Panel SOC con MITRE ATT&CK</div>
-        <div class="project-year">2026</div>
-        <p class="project-desc">Panel de monitoreo estilo SOC que detecta 5 tipos de ataque (fuerza bruta, inyección SQL, escaneo de puertos, credential stuffing, acceso anómalo), mapeados al framework MITRE ATT&CK, con asistente IA para explicar amenazas. 29 tests automatizados.</p>
-        <div class="project-tags"><span class="tag">Python</span><span class="tag">React</span><span class="tag">Supabase</span><span class="tag">MITRE ATT&CK</span></div>
-        <div class="project-links">
-          <a href="https://fabianix8-collab.github.io/securedash/" target="_blank" class="project-link">Ver demo</a>
-          <a href="https://github.com/fabianix8-collab/securedash" target="_blank" class="project-link">Ver en GitHub</a>
+        <div class="project-preview">
+          <img src="screenshots/securedash-panel.png" alt="SecureDash panel SOC" loading="lazy">
+          <div class="project-preview-overlay"></div>
+          <div class="project-preview-badge"><span class="project-badge badge-security">🛡️ Seguridad</span></div>
+        </div>
+        <div class="project-body">
+          <div class="project-title">SecureDash – Panel SOC con MITRE ATT&CK</div>
+          <div class="project-year">2026</div>
+          <p class="project-desc">Panel SOC que detecta 5 tipos de ataque mapeados a MITRE ATT&CK con asistente IA para explicar amenazas. 29 tests automatizados con pytest.</p>
+          <div class="project-tags"><span class="tag">Python</span><span class="tag">React</span><span class="tag">Supabase</span><span class="tag">MITRE ATT&CK</span></div>
+          <div class="project-links">
+            <a href="https://fabianix8-collab.github.io/securedash/" target="_blank" class="project-link">Ver demo</a>
+            <a href="https://github.com/fabianix8-collab/securedash" target="_blank" class="project-link">Ver en GitHub</a>
+          </div>
         </div>
       </div>
 
       <div class="project-card">
-        <span class="project-badge badge-win">🏆 1er lugar</span>
-        <div class="project-title">Hackathon DUOC UC</div>
-        <div class="project-year">2025</div>
-        <p class="project-desc">Rediseño del sitio web del diario local El Tropezón de Pudahuel con cliente real. Primer lugar por propuesta más innovadora en programación web.</p>
-        <div class="project-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
-      </div>
-
-      <div class="project-card">
-        <span class="project-badge badge-finalist">🎯 Finalista Top 7</span>
-        <div class="project-title">ParkDUOC – Bootcamp CODEC AI</div>
-        <div class="project-year">2026</div>
-        <p class="project-desc">Sistema inteligente de gestión de 110 estacionamientos con IA (Gemini), visualización en tiempo real y chat asistente. Finalista entre 7 equipos, desarrollado prácticamente en solitario.</p>
-        <div class="project-tags"><span class="tag">Gemini AI</span><span class="tag">Supabase</span><span class="tag">Firebase</span><span class="tag">GCP</span></div>
-      </div>
-
-      <div class="project-card">
-        <span class="project-badge badge-personal">🤖 Personal</span>
-        <div class="project-title">EstudioIA – Tutor IA para Informática</div>
-        <div class="project-year">2026</div>
-        <p class="project-desc">Tutor inteligente con IA (Groq / Llama 3) para estudiantes de Informática y Computación. Cubre Programación, Base de Datos, Redes, SO, Cloud & DevOps e IA. Login con Firebase, historial en Supabase detrás de un gateway que verifica identidad server-side.</p>
-        <div class="project-tags"><span class="tag">Groq AI</span><span class="tag">Supabase</span><span class="tag">Firebase</span><span class="tag">Edge Functions</span></div>
-        <div class="project-links">
-          <a href="https://fabianix8-collab.github.io/EstudioIA/" target="_blank" class="project-link">Ver demo</a>
-          <a href="https://github.com/fabianix8-collab/EstudioIA" target="_blank" class="project-link">Ver en GitHub</a>
+        <div class="project-preview">
+          <img src="screenshots/estudioia-chat.png" alt="EstudioIA tutor chat" loading="lazy">
+          <div class="project-preview-overlay"></div>
+          <div class="project-preview-badge"><span class="project-badge badge-personal">🤖 Personal</span></div>
+        </div>
+        <div class="project-body">
+          <div class="project-title">EstudioIA – Tutor IA para Informática</div>
+          <div class="project-year">2026</div>
+          <p class="project-desc">6 tutores especializados con IA (Groq / Llama 3). Historial en Supabase detrás de un gateway que verifica identidad server-side — IDOR real corregido.</p>
+          <div class="project-tags"><span class="tag">Groq AI</span><span class="tag">Supabase</span><span class="tag">Firebase</span><span class="tag">Edge Functions</span></div>
+          <div class="project-links">
+            <a href="https://fabianix8-collab.github.io/EstudioIA/" target="_blank" class="project-link">Ver demo</a>
+            <a href="https://github.com/fabianix8-collab/EstudioIA" target="_blank" class="project-link">Ver en GitHub</a>
+          </div>
         </div>
       </div>
 
       <div class="project-card">
-        <span class="project-badge badge-personal">🎮 Personal</span>
-        <div class="project-title">GameTunes – Game Boy Player</div>
-        <div class="project-year">2026</div>
-        <p class="project-desc">Widget de escritorio retro estilo Game Boy para reproducir música desde YouTube. Always-on-top, visualizador EQ animado y controles multimedia.</p>
-        <div class="project-tags"><span class="tag">Electron.js</span><span class="tag">YouTube API</span><span class="tag">JavaScript</span></div>
-        <a href="https://github.com/fabianix8-collab/gametunes" target="_blank" class="project-link">Ver en GitHub</a>
+        <div class="project-no-preview">🏆</div>
+        <div class="project-body">
+          <span class="project-badge badge-win">🏆 1er lugar</span>
+          <div class="project-title">Hackathon DUOC UC</div>
+          <div class="project-year">2025</div>
+          <p class="project-desc">Rediseño del sitio web del diario local El Tropezón de Pudahuel con cliente real. Primer lugar por propuesta más innovadora.</p>
+          <div class="project-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+        </div>
       </div>
 
       <div class="project-card">
-        <span class="project-badge badge-academic">📚 Académico</span>
-        <div class="project-title">Pipeline Big Data – AWS</div>
-        <div class="project-year">2026</div>
-        <p class="project-desc">Pipeline batch NYC Taxi (146M filas, 96 Parquet) con arquitectura Medallion en S3, Glue DataBrew, Athena y dashboards en Power BI.</p>
-        <div class="project-tags"><span class="tag">AWS S3</span><span class="tag">Glue</span><span class="tag">Athena</span><span class="tag">Power BI</span></div>
+        <div class="project-no-preview">🎯</div>
+        <div class="project-body">
+          <span class="project-badge badge-finalist">🎯 Finalista Top 7</span>
+          <div class="project-title">ParkDUOC – Bootcamp CODEC AI</div>
+          <div class="project-year">2026</div>
+          <p class="project-desc">Sistema inteligente de gestión de 110 estacionamientos con IA (Gemini), visualización en tiempo real y chat asistente. Desarrollado prácticamente en solitario.</p>
+          <div class="project-tags"><span class="tag">Gemini AI</span><span class="tag">Supabase</span><span class="tag">Firebase</span><span class="tag">GCP</span></div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-no-preview">🎮</div>
+        <div class="project-body">
+          <span class="project-badge badge-personal">🎮 Personal</span>
+          <div class="project-title">GameTunes – Game Boy Player</div>
+          <div class="project-year">2026</div>
+          <p class="project-desc">Widget de escritorio retro estilo Game Boy para reproducir música desde YouTube. Always-on-top, visualizador EQ animado.</p>
+          <div class="project-tags"><span class="tag">Electron.js</span><span class="tag">YouTube API</span><span class="tag">JavaScript</span></div>
+          <div class="project-links">
+            <a href="https://github.com/fabianix8-collab/gametunes" target="_blank" class="project-link">Ver en GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-no-preview">☁️</div>
+        <div class="project-body">
+          <span class="project-badge badge-academic">📚 Académico</span>
+          <div class="project-title">Pipeline Big Data – AWS</div>
+          <div class="project-year">2026</div>
+          <p class="project-desc">Pipeline batch NYC Taxi (146M filas, 96 Parquet) con arquitectura Medallion en S3, Glue DataBrew, Athena y dashboards en Power BI.</p>
+          <div class="project-tags"><span class="tag">AWS S3</span><span class="tag">Glue</span><span class="tag">Athena</span><span class="tag">Power BI</span></div>
+        </div>
       </div>
 
     </div>
@@ -392,6 +459,39 @@ window.addEventListener('scroll',()=>{
   sections.forEach(s=>{if(window.scrollY>=s.offsetTop-100)current=s.id;});
   links.forEach(a=>{a.style.color=a.getAttribute('href')==='#'+current?'var(--teal2)':'';});
 });
+
+// Scan terminal loop animation
+function runScanAnimation() {
+  const bar = document.getElementById('st-bar');
+  const l1  = document.getElementById('st-1');
+  const l2  = document.getElementById('st-2');
+  const res = document.getElementById('st-result');
+  if (!bar) return;
+
+  // Reset
+  bar.style.width = '0%';
+  l1.style.color  = 'var(--text3)';
+  l2.style.color  = 'var(--text3)';
+  res.textContent = '';
+
+  setTimeout(()=>{ l1.style.color='var(--teal2)'; bar.style.width='30%'; }, 300);
+  setTimeout(()=>{ l1.style.color='var(--text3)'; l2.style.color='var(--teal2)'; bar.style.width='65%'; }, 1200);
+  setTimeout(()=>{
+    l2.style.color='var(--text3)';
+    bar.style.width='100%';
+    bar.style.background='linear-gradient(90deg,#FF4D4F,#FF8C00)';
+    res.style.color='#FF4D4F';
+    res.textContent='⚠ 40 CVEs found · Critical Risk';
+  }, 2400);
+  setTimeout(()=>{
+    bar.style.transition='none';
+    bar.style.width='0%';
+    bar.style.background='linear-gradient(90deg,var(--teal),var(--teal2))';
+    bar.style.transition='width .3s ease';
+  }, 4200);
+  setTimeout(runScanAnimation, 4800);
+}
+setTimeout(runScanAnimation, 1400);
 </script>
 </body>
 </html>
