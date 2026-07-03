@@ -2,7 +2,7 @@
 
 > **Sitio en vivo:** [fabianix8-collab.github.io/Portafolio](https://fabianix8-collab.github.io/Portafolio/)
 
-Desarrollador de software en formación, estudiante de Ingeniería en Informática en DUOC UC, con foco en desarrollo web y seguridad de aplicaciones. Este repo aloja el sitio del portafolio (GitHub Pages) y sirve como índice de los proyectos que respaldan el perfil técnico.
+Desarrollador de software con foco en seguridad de aplicaciones, próximo a titularme en Ingeniería en Informática en DUOC UC. Este repo aloja el sitio del portafolio (GitHub Pages) y sirve como índice de los proyectos que respaldan el perfil técnico.
 
 ---
 
