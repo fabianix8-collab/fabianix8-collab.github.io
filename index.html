@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fabián Baeza – Desarrollador Web</title>
-<meta name="description" content="Portafolio de Fabián Baeza, Desarrollador Web Jr, estudiante de Ingeniería en Informática en DUOC UC.">
+<title>Fabián Baeza – Desarrollador de Software · Seguridad de Aplicaciones</title>
+<meta name="description" content="Portafolio de Fabián Baeza — Desarrollador de Software y Seguridad de Aplicaciones. GitScan, SecureDash, EstudioIA. Ing. Informática DUOC UC. Santiago, Chile.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -35,7 +35,11 @@ section{padding:90px 2rem;}
 .hero-tag{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--teal);margin-bottom:16px;opacity:0;animation:fadeUp .6s .2s forwards;}
 .hero-name{font-size:clamp(2.5rem,6vw,4rem);font-weight:700;line-height:1.1;margin-bottom:16px;opacity:0;animation:fadeUp .6s .4s forwards;}
 .hero-name span{color:var(--teal2);}
-/* TYPING EFFECT */
+/* SCROLL INDICATOR */
+.scroll-indicator{display:inline-flex;flex-direction:column;align-items:center;gap:4px;margin-top:24px;color:var(--text3);text-decoration:none;font-size:11px;font-family:'JetBrains Mono',monospace;letter-spacing:.1em;opacity:0;animation:fadeUp .6s 1.6s forwards;transition:color .2s;}
+.scroll-indicator:hover{color:var(--cyan);}
+.scroll-indicator svg{animation:bounce 2s ease-in-out infinite;}
+@keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(5px);}}
 .hero-sub{font-size:1rem;color:var(--text2);max-width:520px;margin-bottom:32px;line-height:1.8;opacity:0;animation:fadeUp .6s .6s forwards;}
 .typed-cursor{color:var(--teal);animation:blink .7s infinite;}
 @keyframes blink{0%,100%{opacity:1;}50%{opacity:0;}}
@@ -200,6 +204,13 @@ footer a{color:var(--teal);text-decoration:none;}
           <div class="scan-line" id="st-3">› <span id="st-result"></span></div>
           <div class="scan-progress"><div class="scan-progress-fill" id="st-bar"></div></div>
         </div>
+
+        <a href="#projects" class="scroll-indicator" aria-label="Ver proyectos">
+          <span>Ver proyectos</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </a>
       </div>
       <div class="hero-photo-wrap">
         <div class="hero-photo-ring">
@@ -216,7 +227,7 @@ footer a{color:var(--teal);text-decoration:none;}
     <h2 class="section-title">¿Quién soy? <span class="teal-line"></span></h2>
     <div class="about-grid">
       <div class="about-text">
-        <p>Soy estudiante de último año de Ingeniería en Informática en DUOC UC, con base técnica en Telecomunicaciones. Comencé mi trayectoria como técnico en IEG, donde desarrollé capacidad de diagnóstico y resolución de problemas en sistemas de comunicación.</p>
+        <p>Desarrollador de software con foco en seguridad de aplicaciones, próximo a titularme en Ingeniería en Informática en DUOC UC, con base técnica en Telecomunicaciones. Comencé mi trayectoria como técnico en IEG, donde desarrollé capacidad de diagnóstico y resolución de problemas en sistemas de comunicación.</p>
         <p>Actualmente me enfoco en el desarrollo web y la seguridad de aplicaciones — desde dashboards de detección de amenazas mapeados a MITRE ATT&CK hasta herramientas que auditan repositorios en busca de vulnerabilidades reales. Me interesa tanto construir como romper lo que construyo, para entender dónde están los riesgos antes que otros lo hagan.</p>
         <p>Ganador de Hackathon universitario 2025 y finalista Top 7 en Bootcamp CODEC AI 2026, donde desarrollé un sistema completo de IA trabajando prácticamente en solitario.</p>
       </div>
