@@ -32,7 +32,7 @@ Repositorio `Portafolio`, servido por GitHub Pages en `fabianix8-collab.github.i
 Portafolio/
 ├── index.html              # Sitio completo (single file)
 ├── foto-perfil.jpg          # Foto de perfil
-└── FabianBaeza_CV_Final.pdf # CV descargable
+└── Fabian_Baeza.pdf # CV descargable
 ```
 
 ## Contacto
